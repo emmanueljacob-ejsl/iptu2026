@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPTU 2026 — Espólio Antonio Campelo da Silva</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2EC;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE5;
+    --ink: #1A1714;
+    --ink2: #6B6560;
+    --ink3: #9B9590;
+    --accent: #C4581A;
+    --accent2: #E8885A;
+    --accent-bg: #FBF0E8;
+    --warn: #B59A2A;
+    --warn-bg: #FBF6E0;
+    --warn-border: #E8D87A;
+    --success: #2A7A4A;
+    --success-bg: #E6F4EC;
+    --border: rgba(26,23,20,0.10);
+    --border2: rgba(26,23,20,0.06);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--ink);
+    color: #F5F2EC;
+    padding: 48px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(196,88,26,0.18);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(196,88,26,0.10);
+  }
+  .header-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 7vw, 42px);
+    line-height: 1.1;
+    color: #F5F2EC;
+    margin-bottom: 8px;
+  }
+  .header-title em { color: var(--accent2); font-style: italic; }
+  .header-sub {
+    font-size: 14px; color: rgba(245,242,236,0.55);
+    font-weight: 300; margin-top: 6px;
+  }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px;
+    background: rgba(245,242,236,0.08);
+    border: 0.5px solid rgba(245,242,236,0.2);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px; color: rgba(245,242,236,0.7);
+  }
+  .header-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); display: inline-block; }
+
+  /* ─── ALERT ─── */
+  .container { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+  .alert {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 24px auto;
+    max-width: 680px;
+    margin-left: 16px; margin-right: 16px;
+  }
+  @media(min-width: 720px) { .alert { margin-left: auto; margin-right: auto; } }
+  .alert-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .alert-icon {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--warn);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .alert-icon svg { width: 11px; height: 11px; }
+  .alert-title { font-size: 13px; font-weight: 600; color: #7A6A10; }
+  .alert-body { font-size: 12px; color: #8A7820; line-height: 1.6; }
+  .alert-body strong { font-weight: 600; }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink3);
+    margin: 28px 16px 12px;
+  }
+  @media(min-width: 720px) { .section-label { margin-left: auto; margin-right: auto; max-width: 680px; } }
+
+  /* ─── PROPERTY CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 16px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  @media(max-width: 380px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .prop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .prop-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .prop-card:hover { border-color: rgba(196,88,26,0.3); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,23,20,0.08); }
+  .prop-card:hover::before { opacity: 1; }
+  .prop-card.active { border-color: var(--accent); background: var(--accent-bg); }
+  .prop-card.active::before { opacity: 1; }
+
+  .prop-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: var(--ink);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .prop-card.active .prop-num { color: var(--accent); }
+  .prop-street { font-size: 11px; color: var(--ink3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .prop-badge {
+    display: inline-block; margin-top: 10px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
+    padding: 3px 9px; border-radius: 100px;
+    background: var(--surface2); color: var(--ink3);
+    text-transform: uppercase;
+  }
+  .prop-card.active .prop-badge { background: rgba(196,88,26,0.12); color: var(--accent); }
+  .prop-total {
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    margin-top: 8px;
+  }
+  .prop-total-label { font-size: 10px; color: var(--ink3); font-weight: 400; }
+
+  /* ─── DETAIL PANEL ─── */
+  .detail {
+    display: none;
+    max-width: 680px;
+    margin: 24px auto 40px;
+    padding: 0 16px;
+    animation: slideUp 0.3s ease;
+  }
+  .detail.visible { display: block; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .detail-hero {
+    background: var(--ink);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .detail-hero::after {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(196,88,26,0.2);
+  }
+  .detail-hero-addr {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: #F5F2EC;
+    line-height: 1.2; margin-bottom: 4px;
+    position: relative; z-index: 1;
+  }
+  .detail-hero-meta { font-size: 12px; color: rgba(245,242,236,0.5); position: relative; z-index: 1; }
+  .detail-hero-total {
+    margin-top: 20px; position: relative; z-index: 1;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .detail-hero-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--accent2);
+  }
+  .detail-hero-label { font-size: 12px; color: rgba(245,242,236,0.5); }
+
+  /* metrics row */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border2);
+  }
+  .metric-item {
+    padding: 16px;
+    border-right: 1px solid var(--border2);
+  }
+  .metric-item:last-child { border-right: none; }
+  .metric-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink3); margin-bottom: 4px; }
+  .metric-val { font-size: 18px; font-weight: 600; color: var(--ink); }
+  .metric-unit { font-size: 11px; color: var(--ink3); font-weight: 400; }
+
+  /* table */
+  .table-wrap { padding: 0 0 4px; }
+  .table-section-title {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink3);
+    padding: 14px 20px 8px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink3);
+    padding: 8px 20px; text-align: left;
+    border-bottom: 1px solid var(--border2);
+  }
+  th:not(:first-child) { text-align: right; }
+  td {
+    font-size: 13px; color: var(--ink);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border2);
+  }
+  td:not(:first-child) { text-align: right; }
+  tr:last-child td { border-bottom: none; }
+  tr.total-row { background: var(--surface2); }
+  tr.total-row td { font-weight: 600; font-size: 14px; }
+
+  .delta {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 100px;
+  }
+  .delta-down { background: var(--success-bg); color: var(--success); }
+  .delta-zero { background: var(--surface2); color: var(--ink3); }
+  .delta-up { background: #FCE8E8; color: #A32020; }
+
+  /* vencimento */
+  .venc-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    background: var(--accent-bg);
+    border-top: 1px solid rgba(196,88,26,0.15);
+    flex-wrap: wrap;
+  }
+  .venc-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .venc-icon svg { width: 18px; height: 18px; }
+  .venc-main { flex: 1; min-width: 120px; }
+  .venc-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .venc-date { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .venc-parc { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+  .venc-amounts { text-align: right; }
+  .venc-amounts-label { font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .venc-amounts-val { font-size: 14px; font-weight: 600; color: var(--accent); }
+
+  /* ─── AVISO DUPLICATA ─── */
+  .dup-notice {
+    margin: 12px 20px;
+    background: #FBF6E0; border: 1px solid #E8D87A;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px; color: #8A7820;
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 32px 16px 48px;
+    font-size: 11px; color: var(--ink3);
+    line-height: 1.8;
+  }
+  .footer strong { color: var(--ink2); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Prefeitura de Teresina — PI</div>
+    <h1 class="header-title">IPTU <em>2026</em></h1>
+    <p class="header-sub">Espólio de Antonio Campelo da Silva</p>
+    <div class="header-badge">
+      <span></span>
+      Vencimento único: 30/06/2026
+    </div>
+  </div>
+</header>
+
+<div class="alert">
+  <div class="alert-header">
+    <div class="alert-icon">
+      <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 1L11 10H1L6 1Z" stroke="#fff" stroke-width="1.2" fill="none"/>
+        <line x1="6" y1="5" x2="6" y2="7.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="6" cy="9" r="0.5" fill="#fff"/>
+      </svg>
+    </div>
+    <span class="alert-title">Imóveis sem cadastro encontrado</span>
+  </div>
+  <p class="alert-body">
+    Não foi localizado cadastro de IPTU para os seguintes endereços:
+    <strong>Rua David Caldas, 1029</strong> e <strong>Rua David Caldas, 1033</strong>;
+    <strong>Rua Sergipe, 1199</strong> e <strong>Rua Sergipe, 1201</strong>.
+    Verifique diretamente junto à Prefeitura Municipal de Teresina.
+  </p>
+</div>
+
+<div class="section-label">Selecione o imóvel</div>
+
+<div class="cards-grid">
+  <div class="prop-card" onclick="showDetail('1287', this)">
+    <div class="prop-num">1287</div>
+    <div class="prop-street">Rua Tiradentes</div>
+    <div class="prop-badge">Com. c/ Res.</div>
+    <div class="prop-total">R$ 495,84 <span class="prop-total-label">/ ano</span></div>
+  </div>
+  <div class="prop-card" onclick="showDetail('1314', this)">
+    <div class="prop-num">1314</div>
+    <div class="prop-street">Rua Tiradentes</div>
+    <div class="prop-badge">Casa</div>
+    <div class="prop-total">R$ 302,64 <span class="prop-total-label">/ ano</span></div>
+  </div>
+  <div class="prop-card" onclick="showDetail('1320', this)">
+    <div class="prop-num">1320</div>
+    <div class="prop-street">Rua Tiradentes</div>
+    <div class="prop-badge">Casa</div>
+    <div class="prop-total">R$ 1.598,15 <span class="prop-total-label">/ ano</span></div>
+  </div>
+  <div class="prop-card" onclick="showDetail('1039', this)">
+    <div class="prop-num">1039</div>
+    <div class="prop-street">Rua Tiradentes</div>
+    <div class="prop-badge">Casa</div>
+    <div class="prop-total">R$ 1.598,15 <span class="prop-total-label">/ ano</span></div>
+  </div>
+  <div class="prop-card" onclick="showDetail('1370', this)">
+    <div class="prop-num">1370</div>
+    <div class="prop-street">Rua Sergipe</div>
+    <div class="prop-badge">Depósito</div>
+    <div class="prop-total">R$ 201,86 <span class="prop-total-label">/ ano</span></div>
+  </div>
+</div>
+
+<div class="detail" id="detail-panel">
+  <div class="detail-card">
+    <div class="detail-hero">
+      <div class="detail-hero-addr" id="d-addr"></div>
+      <div class="detail-hero-meta" id="d-meta"></div>
+      <div class="detail-hero-total">
+        <div class="detail-hero-amount" id="d-amount"></div>
+        <div class="detail-hero-label">total anual 2026</div>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-item">
+        <div class="metric-lbl">Terreno</div>
+        <div class="metric-val" id="d-terreno"></div>
+        <div class="metric-unit">m²</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-lbl">Construída</div>
+        <div class="metric-val" id="d-construida"></div>
+        <div class="metric-unit">m²</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-lbl">Base cálc. 2025</div>
+        <div class="metric-val" id="d-base" style="font-size:13px;"></div>
+      </div>
+    </div>
+
+    <div id="d-dup-notice" class="dup-notice" style="display:none"></div>
+
+    <div class="table-wrap">
+      <div class="table-section-title">Tributos — comparativo à vista</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tributo</th>
+            <th>2025</th>
+            <th>2026</th>
+            <th>Variação</th>
+          </tr>
+        </thead>
+        <tbody id="d-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="venc-row">
+      <div class="venc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <div class="venc-main">
+        <div class="venc-label">Primeira parcela</div>
+        <div class="venc-date" id="d-venc-date"></div>
+        <div class="venc-parc" id="d-venc-parc"></div>
+      </div>
+      <div class="venc-amounts">
+        <div class="venc-amounts-label">Parcela 1 total</div>
+        <div class="venc-amounts-val" id="d-parc1-total"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <strong>Espólio de Antonio Campelo da Silva</strong><br>
+  Dados extraídos do Portal IPTU — Prefeitura Municipal de Teresina<br>
+  Ano de referência 2026 · Gerado em 04/05/2026
+</footer>
+
+<script>
+const data = {
+  '1287': {
+    addr: 'Rua Tiradentes, 1287',
+    meta: 'Bairro Centro · Insc. 0523020 · Com. c/ Residência',
+    terreno: 201.3, construida: 161.8,
+    base2025: 109226.69,
+    total2026: 495.84,
+    iptu_ant: 251.55, iptu_novo: 226.39,
+    taxa_ant: 367.97, taxa_novo: 367.97,
+    cosip: 117.47,
+    parc1_iptu: 41.95, parc1_taxa: 61.37,
+    venc: '30 de junho de 2026', nparcelas: 6,
+    dup: null,
+  },
+  '1314': {
+    addr: 'Rua Tiradentes, 1314',
+    meta: 'Bairro Centro · Insc. 2018276 · Casa',
+    terreno: 150, construida: 112,
+    base2025: 77817.49,
+    total2026: 302.64,
+    iptu_ant: 276.66, iptu_novo: 248.99,
+    taxa_ant: 254.72, taxa_novo: 254.72,
+    cosip: 81.31,
+    parc1_iptu: 46.11, parc1_taxa: 42.47,
+    venc: '30 de junho de 2026', nparcelas: 6,
+    dup: null,
+  },
+  '1320': {
+    addr: 'Rua Tiradentes, 1320',
+    meta: 'Bairro Centro · Insc. 0477320 · Casa',
+    terreno: 300, construida: 532.85,
+    base2025: 255346.50,
+    total2026: 1598.15,
+    iptu_ant: 1530.65, iptu_novo: 1377.58,
+    taxa_ant: 1170.34, taxa_novo: 1170.34,
+    cosip: 373.63,
+    parc1_iptu: 255.15, parc1_taxa: 195.09,
+    venc: '30 de junho de 2026', nparcelas: 6,
+    dup: null,
+  },
+  '1039': {
+    addr: 'Rua Tiradentes, 1039',
+    meta: 'Bairro Centro · Insc. 0477320 · Casa',
+    terreno: 300, construida: 532.85,
+    base2025: 255346.50,
+    total2026: 1598.15,
+    iptu_ant: 1530.65, iptu_novo: 1377.58,
+    taxa_ant: 1170.34, taxa_novo: 1170.34,
+    cosip: 373.63,
+    parc1_iptu: 255.15, parc1_taxa: 195.09,
+    venc: '30 de junho de 2026', nparcelas: 6,
+    dup: 'Atenção: este imóvel compartilha a mesma inscrição (0477320) e dados cadastrais do nº 1320. Verifique com a Prefeitura se há duplicidade no cadastro.',
+  },
+  '1370': {
+    addr: 'Rua Sergipe, 1370',
+    meta: 'Bairro Pirajá · Insc. 0509485 · Depósito',
+    terreno: 320, construida: 92.76,
+    base2025: 60456.77,
+    total2026: 201.86,
+    iptu_ant: 168.15, iptu_novo: 151.33,
+    taxa_ant: 210.96, taxa_novo: 210.96,
+    cosip: 67.34,
+    parc1_iptu: 28.05, parc1_taxa: 35.16,
+    venc: '30 de junho de 2026', nparcelas: 6,
+    dup: null,
+  }
+};
+
+function brl(v) {
+  return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function delta(v) {
+  const d = v;
+  const cls = d < -0.005 ? 'delta-down' : d > 0.005 ? 'delta-up' : 'delta-zero';
+  const sign = d > 0.005 ? '+' : '';
+  return `<span class="delta ${cls}">${sign}${brl(d)}</span>`;
+}
+
+function showDetail(id, card) {
+  document.querySelectorAll('.prop-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+
+  const d = data[id];
+  const panel = document.getElementById('detail-panel');
+  panel.classList.remove('visible');
+  void panel.offsetWidth;
+  panel.classList.add('visible');
+
+  document.getElementById('d-addr').textContent = d.addr;
+  document.getElementById('d-meta').textContent = d.meta;
+  document.getElementById('d-amount').textContent = brl(d.total2026);
+  document.getElementById('d-terreno').textContent = d.terreno.toLocaleString('pt-BR');
+  document.getElementById('d-construida').textContent = d.construida.toLocaleString('pt-BR');
+  document.getElementById('d-base').textContent = brl(d.base2025);
+
+  const dn = document.getElementById('d-dup-notice');
+  if (d.dup) { dn.textContent = d.dup; dn.style.display = 'block'; }
+  else { dn.style.display = 'none'; }
+
+  const dI = d.iptu_novo - d.iptu_ant;
+  const dT = d.taxa_novo - d.taxa_ant;
+  const dC = d.cosip;
+  const dTot = (d.iptu_novo + d.taxa_novo + d.cosip) - (d.iptu_ant + d.taxa_ant);
+
+  document.getElementById('d-tbody').innerHTML = `
+    <tr>
+      <td>IPTU</td>
+      <td>${brl(d.iptu_ant)}</td>
+      <td>${brl(d.iptu_novo)}</td>
+      <td>${delta(dI)}</td>
+    </tr>
+    <tr>
+      <td>Taxa de Coleta de Lixo</td>
+      <td>${brl(d.taxa_ant)}</td>
+      <td>${brl(d.taxa_novo)}</td>
+      <td>${delta(dT)}</td>
+    </tr>
+    <tr>
+      <td>TCRD / COSIP</td>
+      <td>—</td>
+      <td>${brl(d.cosip)}</td>
+      <td><span class="delta delta-zero">—</span></td>
+    </tr>
+    <tr class="total-row">
+      <td>Total geral</td>
+      <td>${brl(d.iptu_ant + d.taxa_ant)}</td>
+      <td>${brl(d.total2026)}</td>
+      <td>${delta(dTot)}</td>
+    </tr>
+  `;
+
+  document.getElementById('d-venc-date').textContent = d.venc;
+  document.getElementById('d-venc-parc').textContent = `${d.nparcelas} parcelas disponíveis`;
+  document.getElementById('d-parc1-total').textContent = brl(d.parc1_iptu + d.parc1_taxa);
+
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+</script>
+</body>
+</html>
